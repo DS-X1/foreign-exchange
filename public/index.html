@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FX Exchange</title>
+</head>
+<body>
+	<p id="fxDateBox"></p>
+	<div id="fxTableBox"></div>
+
+    <script>
+		async function getData() {
+		let res = await fetch('/fx-table');
+
+		console.log(await res);
+
+		document.querySelector('#fxTableBox').innerHTML = await res.text();
+
+		res = await fetch('/fx-date');
+		document.querySelector('#fxDateBox').innerHTML = await res.text();
+		}
+
+		getData();
+    </script>
+</body>
+</html>
